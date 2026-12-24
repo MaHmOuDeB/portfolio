@@ -60,7 +60,7 @@
     "eslint-config-next": "16.4.6",
     "fast-check": "4.10.2",
     "inter-ui": "4.1.1",
-    "parse5": "8.0.1",
+    "parse5": "8.1.1",
     "postcss": "8.5.28",
     "stylelint": "17.16.0",
     "stylelint-config-standard": "40.0.0",
@@ -74,7 +74,7 @@
   },
   "overrides": {
     "vercel": {
-      "tar@7": "7.5.23",
+      "tar@7": "7.5.24",
       "undici@5": "5.29.0",
       "zod@4": "4.6.7",
       "path-to-regexp@6": "6.3.0",
