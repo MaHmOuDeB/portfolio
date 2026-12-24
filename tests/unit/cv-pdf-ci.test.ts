@@ -52,7 +52,7 @@ describe('the CI workflow', () => {
       ['stats-ref', 'Statistics reference data'],
       ['sources-remote', 'Pinned sources exist on GitHub'],
       ['build', 'Production build'],
-      ['e2e-shard', 'End-to-end tests (shard ${{ matrix.shard }} of 4)'],
+      ['e2e-shard', 'End-to-end tests (shard ${{ matrix.shard }} of 8)'],
       ['e2e', 'End-to-end tests'],
       ['lhci', 'Lighthouse CI'],
       ['links', 'Link check'],
