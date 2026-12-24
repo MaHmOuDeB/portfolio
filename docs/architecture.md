@@ -56,7 +56,7 @@ flowchart TD
 | `stats-ref` | Regenerates scipy and statsmodels references and compares them numerically with committed values. |
 | `sources-remote` | Verifies pinned source exports against GitHub. |
 | `build` | Production build, absence of development showcase routes, design lint and truth audit (its deny-list comes from a secret, so on a pull request from a fork that part is skipped with a notice and runs on the push to main). |
-| `e2e-shard` | Playwright in its pinned container, in four parallel shards (`--shard=n/4`), including visual checks and controlled baseline updates. Each shard uploads a blob report and, while the `update-baselines` label is on, the baselines it regenerated. |
+| `e2e-shard` | Playwright in its pinned container, in eight parallel shards (`--shard=n/4`), including visual checks and controlled baseline updates. Each shard uploads a blob report and, while the `update-baselines` label is on, the baselines it regenerated. |
 | `e2e` | The required "End-to-end tests" check: merges the shards' blob reports into the one JSON report the deployment reads, lays the regenerated baselines over the committed ones as one `visual-baselines` artifact, and fails unless every shard passed. |
 | `lhci` | Lighthouse against the production build, with the slow-4G network and CPU profile applied for real. |
 | `lhci-gate` | One Lighthouse result per commit: passes when Lighthouse passed in this run, or in an earlier run of the same pull request commit; fails when it was not measured or failed. |

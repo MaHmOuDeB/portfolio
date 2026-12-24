@@ -5,7 +5,7 @@ import { join } from 'node:path';
 
 // Where and how each CI job runs. Every job runs on GitHub's hosted runner, the layout for a public
 // repository (free minutes; a fork's pull request runs on a disposable GitHub machine). The
-// end-to-end suite runs in four shards, which the "End-to-end tests" job merges. The required
+// end-to-end suite runs in eight shards, which the "End-to-end tests" job merges. The required
 // checks are matched by job name, so the names must not change.
 const ROOT = join(import.meta.dirname, '../..');
 const CI = readFileSync(join(ROOT, '.github/workflows/ci.yml'), 'utf8');
@@ -17,7 +17,7 @@ const LHCI_SCRIPT = readFileSync(join(ROOT, 'scripts/lhci-calibrated.sh'), 'utf8
 
 const HOSTED = 'ubuntu-24.04';
 const PLAYWRIGHT_IMAGE = 'mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27';
-const SHARDS = 4;
+const SHARDS = 8;
 // Lighthouse measures on GitHub's hosted runner, where its budgets were calibrated. Hosted runs took
 // 71 to 167 seconds; the limit leaves room for a node_modules cache miss and caps what a hung run can cost.
 const LHCI_TIMEOUT = '10';
@@ -308,7 +308,7 @@ describe('the CI jobs and their check names', () => {
     const header = CI.slice(0, CI.indexOf('\njobs:\n')).replace(/\n# /g, ' ');
     expect(header).toContain("Every job runs on GitHub's hosted runner (`runs-on: ubuntu-24.04`), the layout for a public repository");
     expect(header).toContain('In a private repository the same layout spends the account\'s hosted minutes.');
-    expect(header).toContain('The end-to-end suite runs in 4 parallel shards');
+    expect(header).toContain('The end-to-end suite runs in 8 parallel shards');
     expect(header).toContain('The "End-to-end tests" job, the required check, merges their blob reports into the one JSON report deploy.yml reads');
     expect(header).toContain('budgets were calibrated');
     expect(header).toMatch(/scripts\/lhci-calibrated\.sh and scripts\/lhci-benchmark-guard\.ts are not used by CI; they stay for local calibration runs/);
@@ -324,7 +324,7 @@ describe('the sharded end-to-end suite', () => {
   const shard = ci['e2e-shard']!;
   const merge = ci.e2e!;
 
-  it('runs four shards in parallel, none cancelling another', () => {
+  it('runs eight shards in parallel, none cancelling another', () => {
     expect(shard).toContain(`    strategy:\n      fail-fast: false\n      matrix:\n        shard: [${Array.from({ length: SHARDS }, (_, i) => i + 1).join(', ')}]\n`);
     expect(key(shard, 'timeout-minutes')).toBe('30');
     expect(key(shard, 'needs')).toBeUndefined();

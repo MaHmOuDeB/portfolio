@@ -32,7 +32,7 @@ permissions:
 # lhci, which restores node_modules itself (its own key, exact match, checked against the lockfile)
 # on pull requests and installs fresh on a push to main. A pull request's cache entries are scoped
 # to that pull request, so one from a fork cannot reach main's.
-# The end-to-end suite runs in 4 parallel shards ("End-to-end tests (shard n of 4)"), each in the
+# The end-to-end suite runs in 8 parallel shards ("End-to-end tests (shard n of 4)"), each in the
 # pinned Playwright container. The "End-to-end tests" job, the required check, merges their blob
 # reports into the one JSON report deploy.yml reads (report-e2e, reports/e2e.json), merges the
 # baselines they regenerated into one visual-baselines artifact, and fails unless every shard
@@ -208,18 +208,18 @@ jobs:
           retention-days: 1
 
   e2e-shard:
-    name: End-to-end tests (shard ${{ matrix.shard }} of 4)
+    name: End-to-end tests (shard ${{ matrix.shard }} of 8)
     runs-on: ubuntu-24.04
-    # A shard runs about a quarter of the suite, which took 37 to 49 minutes in one job on the
-    # 2-CPU hosted runner of a private repository; 30 leaves room for the container pull, npm ci
-    # and the build without hiding a hung run for long.
+    # A shard runs about an eighth of the tests. With four shards the slowest took 27 to 29 minutes
+    # and hit this limit three times on 2026-12-24 with no test failing; 30 leaves room for the
+    # container pull, npm ci and the build without hiding a hung run for long.
     timeout-minutes: 30
     # Every shard runs to the end, so one failure does not hide another; the "End-to-end tests"
     # job below fails unless all of them passed.
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     container:
       # The tag pinned by its digest (the multi-platform index), so a re-pushed tag changes nothing;
       # scripts/e2e-docker.sh uses the same tag locally.
@@ -249,7 +249,7 @@ jobs:
       # reporter replaces the config's JSON report; the "End-to-end tests" job merges the shards'
       # blobs into reports/e2e.json. --trace=off: a blob carries its tests' attachments, and a trace
       # records request headers (the x-internal HMAC header among them), so none is recorded here.
-      - run: npm run test:e2e -- --shard=${{ matrix.shard }}/4 --workers=2 --reporter=list,blob --trace=off
+      - run: npm run test:e2e -- --shard=${{ matrix.shard }}/8 --workers=2 --reporter=list,blob --trace=off
         env:
           HOME: /root
       - name: Upload blob report
@@ -359,7 +359,7 @@ jobs:
 
   lhci:
     name: Lighthouse CI
-    # It waits for every other job, the four e2e shards and their merge included, and runs only
+    # It waits for every other job, the eight e2e shards and their merge included, and runs only
     # when all of them passed: a red run is not merge evidence, and the workflow's concurrency
     # group cancels a superseded run, usually long before it gets here. The price is a few minutes
     # of wall-clock time after e2e.
