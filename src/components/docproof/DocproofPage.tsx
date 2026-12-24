@@ -12,7 +12,7 @@ import { localHref } from '@/lib/i18n/href';
 import type { Locale } from '@/lib/i18n/locale';
 import { KIT_TEXT_DE } from '../../../content/de/kit';
 import {
-  DOCPROOF_REPO,
+  DOCPROOF_CODE,
   DocproofLinks,
   DocproofRunEvidence,
   RunLeadIn,
@@ -65,7 +65,7 @@ export function DocproofPage({ locale = 'en' }: { locale?: Locale } = {}): React
       title={copy.h1}
       quiet={copy.quiet}
       intro={copy.intro}
-      actions={[{ href: DOCPROOF_REPO, label: text.github, icon: 'github', external: true }]}
+      actions={[{ href: DOCPROOF_CODE, label: text.github, icon: 'github', external: true }]}
       glance={copy.glance}
       lead="how-i-checked-this"
       sections={{
@@ -102,7 +102,7 @@ export function DocproofPage({ locale = 'en' }: { locale?: Locale } = {}): React
           </div>
         ),
       }}
-      close={{ body: <p>{copy.close}</p>, links: [{ href: DOCPROOF_REPO, label: text.github, external: true }] }}
+      close={{ body: <p>{copy.close}</p>, links: [{ href: DOCPROOF_CODE, label: text.github, external: true }] }}
     />
   );
 }

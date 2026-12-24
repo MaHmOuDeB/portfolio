@@ -301,7 +301,7 @@ test.describe('MarketingWS build note', () => {
 test.describe('the Docproof build note', () => {
   const ROUTE = '/work/docproof';
   const TITLE = 'Docproof: agents write, checks decide';
-  const REPO = 'https://github.com/MaHmOuDeB/docproof';
+  const REPO = 'https://github.com/MaHmOuDeB/docproof/tree/8100e43e324a7476e04e9a0845af589b60980bf7';
   // The recorded run is the best exhibit, so its section leads; the rest keep the shared order.
   const ORDER = [SECTIONS[2], SECTIONS[0], SECTIONS[1], ...SECTIONS.slice(3)];
 

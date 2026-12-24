@@ -44,6 +44,7 @@ import {
   type PlannerContext,
 } from '@/lib/lab/full-planner-values';
 import { riseMax, targetRate } from '@/lib/lab/planner-values';
+import { plural } from '@/lib/lab/text-common';
 import { EN_PLANNER, type PlannerText } from '@/lib/lab/text-planner';
 import { CONTROL_ROW, CONTROL_ROW_RESET } from '../figures/control-row';
 import type { FullPlannerClientProps } from './FullPlannerClient';
@@ -196,7 +197,7 @@ export function DurationControls({ id, context, label, traffic, onTraffic, onTra
           value={traffic}
           onChange={onTraffic}
           onCommit={onTrafficCommit}
-          valueText={(v) => fill(text.controls.trafficNoun, { n: formatNumber(v, 0, { locale }), noun: text.nouns[noun].other })}
+          valueText={(v) => fill(text.controls.trafficNoun, { n: formatNumber(v, 0, { locale }), noun: plural(v, text.nouns[noun]) })}
           readout={(v) => fill(text.controls.perDay, { n: formatNumber(v, 0, { locale }) })}
           refs={FULL_PLANNER_REFS}
           text={text.kit.slider}

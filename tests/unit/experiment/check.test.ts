@@ -70,6 +70,12 @@ describe('experiment:check --url', () => {
     expect(r.out).toMatch(/^closed: no \(not frozen, not held, ceiling days none\)$/m);
   });
 
+  it('says a check that has not run yet is "not yet", never "no"', async () => {
+    body = { ...DATA, calibration: { days: 31, srmPassed: null, intervalContainsZero: null, evaluatedOn: null, ready: false, failed: null } };
+    const r = await run(['--url', origin]);
+    expect(r.out).toMatch(/^calibration: not ready, days 31, srm passed not yet, interval contains 0 not yet, failed not yet$/m);
+  });
+
   it('shows a decision and a frozen analysis as closed', async () => {
     body = { ...DATA, status: 'aa-failed', decision: null, frozenAt: '2026-11-19', calibration: { ...DATA.calibration, ready: false, failed: true } };
     const r = await run(['--url', origin]);

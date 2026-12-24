@@ -419,15 +419,14 @@ describe('tables and sentences', () => {
     expect(pairedSentence(PRESET, Number.NaN)).toBe(pairedSentence(PRESET, 100));
   });
 
-  it('English has no case: the dative nouns equal the plain forms and the English planner sentences are unchanged', () => {
+  it('English has no case: the dative nouns equal the plain forms and one a day takes the singular', () => {
     for (const noun of ['visitors', 'customers'] as const) {
       const n = EN_PLANNER.nouns[noun];
       expect(n.dative).toEqual({ one: n.one, other: n.other });
     }
-    // the announcements keep the plural at one a day, as before
-    expect(durationSentence(1353, 1)).toMatch(/^\d+ weeks? at 1 visitors a day to reach 1,353 visitors per group$/);
-    expect(pairedSentence(PRESET, 1)).toMatch(/; both groups fill in \d+ weeks? at 1 visitors a day$/);
-    expect(pairedSentence(PRESET, 1, 'customers')).toMatch(/; both groups fill in \d+ weeks? at 1 customers a day$/);
+    expect(durationSentence(1353, 1)).toMatch(/^\d+ weeks? at 1 visitor a day to reach 1,353 visitors per group$/);
+    expect(pairedSentence(PRESET, 1)).toMatch(/; both groups fill in \d+ weeks? at 1 visitor a day$/);
+    expect(pairedSentence(PRESET, 1, 'customers')).toMatch(/; both groups fill in \d+ weeks? at 1 customer a day$/);
   });
 });
 

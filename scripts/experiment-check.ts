@@ -36,7 +36,7 @@ type Data = {
   unavailable?: string | null;
   funnel?: { excluded?: Record<string, Cell> };
   srm?: { assignment?: Srm; analysed?: Srm; firstFlaggedOn?: string | null };
-  calibration?: { days: number; srmPassed: boolean; intervalContainsZero: boolean; ready: boolean; failed: boolean } | null;
+  calibration?: { days: number; srmPassed: boolean | null; intervalContainsZero: boolean | null; ready: boolean; failed: boolean | null } | null;
   decision?: string | null;
   decidedOn?: string | null;
   frozenAt?: string | null;
@@ -44,7 +44,8 @@ type Data = {
   ceilingDays?: string[];
 };
 
-const yes = (b: boolean) => (b ? 'yes' : 'no');
+/** null is a check that has not run yet (too few analysed views), never a "no". */
+const yes = (b: boolean | null) => (b === null ? 'not yet' : b ? 'yes' : 'no');
 
 function srmLine(name: string, s: Srm | undefined): string {
   if (s === null || s === undefined) return `${name} not yet`;
