@@ -129,11 +129,11 @@ export type PlannerText = {
 };
 
 /**
- * The noun after "at <n> ... a day". German picks the dative by count ("1 Besucher", "100 Besuchern"); English keeps
- * the plural it has always printed, so its output does not change.
+ * The noun after "at <n> ... a day", by count: "1 visitor", "100 visitors"; in German the dative ("1 Besucher",
+ * "100 Besuchern").
  */
 export const trafficNoun = (text: PlannerText, noun: PlannerNoun, n: number): string =>
-  text.kit.locale === 'de' ? plural(n, text.nouns[noun].dative) : text.nouns[noun].dative.other;
+  plural(n, text.nouns[noun].dative);
 
 export const EN_PLANNER: PlannerText = {
   kit: EN_LAB_KIT,

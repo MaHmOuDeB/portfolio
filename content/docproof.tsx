@@ -59,6 +59,12 @@ const BUILD = derivedAttr(['build']);
 /** The public repository (the README's verify subcommand is the one recorded below). */
 export const DOCPROOF_REPO = 'https://github.com/MaHmOuDeB/docproof';
 
+/**
+ * The repository at the commit this page describes (its default branch head, 2026-12-24). Its code is that of
+ * the recorded run's commit below; only documentation changed in between.
+ */
+export const DOCPROOF_CODE = `${DOCPROOF_REPO}/tree/8100e43e324a7476e04e9a0845af589b60980bf7`;
+
 export const DOCPROOF_EN: DocproofCopy = {
   h1: 'Docproof: agents write,',
   quiet: 'checks decide.',
@@ -209,7 +215,7 @@ export const DOCPROOF_EN: DocproofCopy = {
       </>,
     ],
   ],
-  links: { repo: 'The Docproof repository', work: 'All my work' },
+  links: { repo: 'The Docproof repository, at a fixed commit', work: 'All my work' },
   close: 'I build AI tools in which code, not the model, has the last word on facts.',
 };
 
@@ -348,7 +354,7 @@ export function DocproofLinks({ copy, workHref = '/work' }: { copy: DocproofCopy
   return (
     <ul>
       <li>
-        <TextLink href={DOCPROOF_REPO} standalone external>
+        <TextLink href={DOCPROOF_CODE} standalone external>
           <span>{copy.repo}</span>
         </TextLink>
       </li>

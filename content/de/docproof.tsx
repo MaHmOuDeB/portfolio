@@ -161,6 +161,6 @@ export const DOCPROOF_DE: DocproofCopy = {
       </>,
     ],
   ],
-  links: { repo: 'Das Docproof-Repository', work: 'Alle meine Projekte' },
+  links: { repo: 'Das Docproof-Repository, an einem festen Commit', work: 'Alle meine Projekte' },
   close: 'Ich baue KI-Werkzeuge, bei denen Code, nicht das Modell, das letzte Wort über Fakten hat.',
 };

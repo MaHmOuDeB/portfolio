@@ -54,7 +54,7 @@ describe('the outline', () => {
     expect(text(head.slice(0, head.indexOf('data-case-actions')).replace(/<div $/, ''))).toBe(
       'AI writing tools sometimes state things their source never said. Docproof is a tool I designed and built against that: AI agents draft and review a document, and ordinary code checks every figure against one approved list of facts, and blocks the claims that list rules out, before anything is released.',
     );
-    expect(actions).toContain('href="https://github.com/MaHmOuDeB/docproof"');
+    expect(actions).toContain('href="https://github.com/MaHmOuDeB/docproof/tree/8100e43e324a7476e04e9a0845af589b60980bf7"');
     expect(text(actions.slice(actions.indexOf('>') + 1))).toBe('See the code on GitHub');
   });
 
@@ -98,7 +98,7 @@ describe('the outline', () => {
 
   it('links only to the code, its own sections, the Work page and its neighbours', () => {
     const hrefs = [...PAGE.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
-    const REPO = 'https://github.com/MaHmOuDeB/docproof';
+    const REPO = 'https://github.com/MaHmOuDeB/docproof/tree/8100e43e324a7476e04e9a0845af589b60980bf7';
     expect(hrefs).toEqual([REPO, ...ORDER.map(([id]) => `#${id}`), REPO, '/work', REPO, '/work/weather', '/work/n8n']);
     // every link is a 44 px target
     for (const a of PAGE.match(/<a [^>]*>/g)!) expect(a).toContain('data-touch-target');
@@ -208,7 +208,7 @@ describe('the copy', () => {
   });
 
   it('links to the repository and to the Work page', () => {
-    expect(text(section(PAGE, 'sources')).replace(/^Sources and links /, '')).toBe('The Docproof repository All my work');
+    expect(text(section(PAGE, 'sources')).replace(/^Sources and links /, '')).toBe('The Docproof repository, at a fixed commit All my work');
   });
 });
 
